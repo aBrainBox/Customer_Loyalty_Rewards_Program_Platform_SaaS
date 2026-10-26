@@ -464,7 +464,7 @@ body {
   line-height: 1.6;
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color var(--transition-normal), color var(--transition-normal);
 }
 
@@ -694,25 +694,41 @@ img, svg {
   border-radius: var(--radius-sm);
 }
 
-/* Responsive Button Utilities */
-@media (max-width: 575.98px) {
+/* Responsive Button Utilities (Stacking one by one with same size in mobile view) */
+@media (max-width: 767.98px) {
   .hero-btn-group,
-  .cta-btn-group {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    gap: 0.75rem;
+  .cta-btn-group,
+  .page-hero-section .hero-btn-group,
+  .page-hero-section .d-flex.justify-content-center,
+  .page-hero-section .d-flex.flex-wrap,
+  .hero-section .hero-btn-group,
+  .hero-section .d-flex.flex-wrap,
+  section.py-5 .d-flex.justify-content-center,
+  .customer-header-btns {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 0.75rem !important;
   }
   .hero-btn-group .btn,
   .cta-btn-group .btn,
+  .page-hero-section .hero-btn-group .btn,
+  .page-hero-section .d-flex.justify-content-center .btn,
+  .page-hero-section .d-flex.flex-wrap .btn,
+  .hero-section .hero-btn-group .btn,
   .hero-section .d-flex.flex-wrap .btn,
-  .section-padding .d-flex.flex-wrap.justify-content-center .btn {
+  section.py-5 .d-flex.justify-content-center .btn,
+  .customer-header-btns .btn {
     width: 100% !important;
-    min-height: 50px;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
+    min-height: 48px;
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin: 0 !important;
   }
 }
 
@@ -1543,11 +1559,16 @@ main > section:first-of-type.bg-surface-alt > .container {
 .blog-img-wrap {
   position: relative;
   overflow: hidden;
+  width: 100%;
+  height: 240px;
+  background-color: var(--bg-surface-alt);
 }
 
 .blog-img-wrap img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  display: block;
   transition: transform var(--transition-normal);
 }
 
@@ -2646,7 +2667,7 @@ select option,
 /* Extra small mobile screens (360px viewport safety) */
 @media (max-width: 380px) {
   html, body {
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
   }
 
   .dashboard-wrapper {
@@ -2681,5 +2702,170 @@ select option,
     min-height: auto;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Mobile Sticky Header Down on Scroll
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199.98px) {
+  .site-header {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    z-index: 1040 !important;
+    background-color: var(--bg-navbar) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+  }
+  
+  .site-header.scrolled {
+    box-shadow: var(--shadow-md) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Pricing Page Contrast Enhancement for Light Mode
+   -------------------------------------------------------------------------- */
+[data-theme="light"] .pricing-card {
+  background-color: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.08) !important;
+}
+
+[data-theme="light"] .pricing-card.featured {
+  border: 2px solid var(--primary) !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 12px 32px -4px rgba(79, 70, 229, 0.2) !important;
+}
+
+[data-theme="light"] .pricing-card h3 {
+  color: #0F172A !important;
+  font-weight: 800 !important;
+}
+
+[data-theme="light"] .pricing-card p.text-muted {
+  color: #1E293B !important;
+  font-weight: 500 !important;
+}
+
+[data-theme="light"] .pricing-price {
+  color: #0F172A !important;
+  font-weight: 800 !important;
+}
+
+[data-theme="light"] .billing-cycle-label {
+  color: #334155 !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="light"] .pricing-features-list li {
+  color: #0F172A !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="light"] .pricing-features-list li i {
+  color: #059669 !important;
+  font-size: 1.2rem !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="light"] .pricing-switcher-wrap {
+  background-color: #E2E8F0 !important;
+  border-color: #94A3B8 !important;
+}
+
+[data-theme="light"] .pricing-btn {
+  color: #1E293B !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="light"] .pricing-btn.active {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15) !important;
+}
+
+[data-theme="light"] .table-responsive .table {
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+
+[data-theme="light"] .table-responsive .table thead th,
+[data-theme="light"] .table-responsive .table thead.table-light th {
+  color: #0F172A !important;
+  background-color: #E2E8F0 !important;
+  font-weight: 800 !important;
+  border-color: #CBD5E1 !important;
+}
+
+[data-theme="light"] .table-responsive .table td {
+  color: #0F172A !important;
+  font-weight: 500 !important;
+  border-color: #E2E8F0 !important;
+}
+
+[data-theme="light"] .table-responsive .table td.text-muted {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .accordion-custom .accordion-button {
+  color: #0F172A !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="light"] .accordion-custom .accordion-body {
+  color: #1E293B !important;
+  font-weight: 500 !important;
+  line-height: 1.6 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Contact Page Office Cards Tab View (2 in row 1, 3rd in center)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .office-cards-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+  .office-cards-row > div:nth-child(1),
+  .office-cards-row > div:nth-child(2) {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  }
+  .office-cards-row > div:nth-child(3) {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Dashboard Settings Text Box Alignment on Mobile
+   -------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .dashboard-content form .form-control,
+  .dashboard-content form .form-control-custom,
+  .dashboard-content form .form-select,
+  .dashboard-content form .input-group {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+  }
+  
+  .dashboard-content .input-group .form-control {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  .dashboard-content .input-group-text,
+  .dashboard-content .input-group .btn {
+    flex-shrink: 0 !important;
+  }
+}
+
 
 
